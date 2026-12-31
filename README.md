@@ -52,6 +52,4 @@ The bundled model was trained on 4,000 URLs: 300 real phishing URLs (OpenPhish),
 It scores about 95% on the mixed test set, but only about 63% on real phishing URLs it had never seen, because real phishing often hides on free hosting with normal-looking names.
 A URL alone cannot catch everything. Train on a bigger real dataset to improve it, and mention this limit in your viva.
 
-## SEO checklist before you publish
-- Replace `https://your-domain.com` in `index.html`, `public/robots.txt` and `public/sitemap.xml` with your real address.
-- Add a share image (1200x630) and an `og:image` meta tag.
+
