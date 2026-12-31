@@ -1,0 +1,36 @@
+/* ============================================================
+   PRINT / SAVE AS PDF
+   Only the report is printed: no navbar, search box, hero text or decoration.
+   Colours are forced to a clean light theme, even if the site is in dark mode.
+   ============================================================ */
+.print-head{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  :root,:root[data-theme],:root:not([data-theme="light"]){
+    --bg:#fff!important;--surf:#fff!important;--ink:#111827!important;--mute:#4b5563!important;--line:#d1d5db!important;
+    --brand:#4f46e5!important;--brand2:#0e7490!important;--ok:#0b7a58!important;--bad:#c4203c!important;--warn:#a16207!important;--glow:transparent!important;color-scheme:light}
+  *{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;-webkit-mask-image:none!important;mask-image:none!important}
+  html,body{background:#fff!important;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body::before,body::after,html::before{display:none!important}
+  header,footer,.noprint,.btnrow,.tabs,.radar,.tick,.ex,.search,kbd,.how,.toast,.pt,.steps{display:none!important}
+  .wrap{max-width:none;padding:0}
+  .view{animation:none}
+  .print-head{display:block;border-bottom:2px solid var(--ink);padding-bottom:.5rem;margin-bottom:1rem}
+  .print-head b{font:800 1.4rem 'Sora',sans-serif}.print-head div{color:var(--mute);font-size:.85rem}
+  .card,.res{background:#fff!important;box-shadow:none!important;border:1px solid var(--line)!important;break-inside:avoid}
+  .res{grid-template-columns:190px 1fr;gap:1rem;margin-top:0!important}
+  .gauge,.gauge svg{width:150px;height:150px}.gc .num{font-size:2rem}
+  .tiles{grid-template-columns:repeat(3,1fr)}
+  #gloss{grid-template-columns:1fr 1fr}.gi{break-inside:avoid}
+  .flag,.tile,tr{break-inside:avoid}
+  table{font-size:11px}.tw{overflow:visible}
+  section{margin:0}
+  /* compact layout so one link's report fits on a single page */
+  .res{break-inside:auto!important;font-size:12px;padding:1rem}
+  .res h2{font-size:1rem;margin-bottom:.5rem}
+  .res .flag{padding:.35rem .6rem;margin-bottom:.3rem}
+  .res .tile{padding:.3rem .6rem}.tiles{margin-top:.6rem;gap:.4rem}
+  .res .tip{margin-top:.6rem;padding-top:.5rem}
+  .gl{border:0!important;padding:0!important;margin-top:.2rem}.gl summary{font-size:1rem}
+  .gi{padding:.35rem 0}.gi p{font-size:11px;margin:.15rem 0 0;line-height:1.4}
+}
